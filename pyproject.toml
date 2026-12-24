@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ytm-offline"
+version = "0.1.0"
+description = "Mirror your YouTube Music playlists to a local, tagged music library with M3U playlists."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.50",
+    "tomlkit>=0.13",
+    "yt-dlp[default,deno]",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+ytm-offline = "ytm_offline.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ytm_offline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

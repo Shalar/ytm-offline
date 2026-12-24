@@ -1,0 +1,16 @@
+# Never commit sessions, personal config or downloads
+cookies*.txt
+config.toml
+playwright_profile/
+manifests/
+*.m3u
+*.m4a
+
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,32 @@
+# Where the audio files and .m3u playlists go.
+music_dir = "~/Music"
+
+# Endless mixes (e.g. My Supermix) don't state a length; stop after this many tracks.
+endless_limit = 500
+
+# Cookies and playlist manifests are kept here.
+# data_dir = "~/.local/share/ytm-offline"
+
+# The playlists to sync, as ID = "name". The name is used for the .m3u and in Plex.
+# Easier to change with `ytm-offline playlists pick`, `add` and `remove`.
+[playlists]
+LM = "Liked Music"
+
+[firefox]
+# Folder name or full path of the profile signed in to YouTube Music.
+# Only needed when more than one profile is signed in.
+# profile = "abcd1234.default-release"
+
+# Only for a two-machine setup: `ytm-offline cookies --push` copies the cookies here.
+# Uses your normal ssh setup (keys, known_hosts, ~/.ssh/config).
+# [push]
+# host = "user@server.example.com"
+# path = ".local/share/ytm-offline/cookies.txt"  # relative to the remote home
+
+# Only for Plex: `sync` then also creates or replaces a Plex playlist for each playlist above.
+# [plex]
+# url = "http://127.0.0.1:32400"
+# Plex's own settings file, to read its access token from...
+# preferences = "/path/to/Plex Media Server/Preferences.xml"
+# ...or the token itself.
+# token = ""
